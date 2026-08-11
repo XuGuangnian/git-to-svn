@@ -27,24 +27,26 @@ Git 目录同时是 SVN 工作副本，脚本还会尝试从 `svn info` 自动�
 
 ## PowerShell
 
+在脚本所在目录执行以下命令：
+
 ```powershell
 # 同步单个提交
-D:\path\to\git-to-svn\git-to-svn.ps1 HEAD~2
+git-to-svn.ps1 HEAD~2
 
 # 按时间正序同步最新 3 个提交
-D:\path\to\git-to-svn\git-to-svn.ps1 -Last 3
+git-to-svn.ps1 -Last 3
 
 # 同步闭区间 [start, end]
-D:\path\to\git-to-svn\git-to-svn.ps1 -Start HEAD~5 -End HEAD~2
+git-to-svn.ps1 -Start HEAD~5 -End HEAD~2
 
 # 仅预览，不修改 SVN
-D:\path\to\git-to-svn\git-to-svn.ps1 -Last 3 -DryRun
+git-to-svn.ps1 -Last 3 -DryRun
 
 # 跳过提交前确认
-D:\path\to\git-to-svn\git-to-svn.ps1 -Last 3 -Yes
+git-to-svn.ps1 -Last 3 -Yes
 
 # 在 SVN message 末尾追加 Git commit 前 8 位
-D:\path\to\git-to-svn\git-to-svn.ps1 -Last 3 -AppendGitSha
+git-to-svn.ps1 -Last 3 -AppendGitSha
 ```
 
 使用 `-GitDir <path>` 可以指定 Git 仓库目录，使用 `-SvnUrl <url>` 可以
@@ -52,30 +54,30 @@ D:\path\to\git-to-svn\git-to-svn.ps1 -Last 3 -AppendGitSha
 
 ## Bash
 
-首次使用时增加执行权限：
+首次使用时，在脚本所在目录执行以下命令增加执行权限：
 
 ```bash
-chmod +x /path/to/git-to-svn/git-to-svn.sh
+chmod +x git-to-svn.sh
 ```
 
 ```bash
 # 同步单个提交
-/path/to/git-to-svn/git-to-svn.sh HEAD~2
+git-to-svn.sh HEAD~2
 
 # 按时间正序同步最新 3 个提交
-/path/to/git-to-svn/git-to-svn.sh --last 3
+git-to-svn.sh --last 3
 
 # 同步闭区间 [start, end]
-/path/to/git-to-svn/git-to-svn.sh --range HEAD~5 HEAD~2
+git-to-svn.sh --range HEAD~5 HEAD~2
 
 # 仅预览，不修改 SVN
-/path/to/git-to-svn/git-to-svn.sh --last 3 --dry-run
+git-to-svn.sh --last 3 --dry-run
 
 # 跳过提交前确认
-/path/to/git-to-svn/git-to-svn.sh --last 3 --yes
+git-to-svn.sh --last 3 --yes
 
 # 在 SVN message 末尾追加 Git commit 前 8 位
-/path/to/git-to-svn/git-to-svn.sh --last 3 --append-git-sha
+git-to-svn.sh --last 3 --append-git-sha
 ```
 
 使用 `--git-dir <path>` 可以指定 Git 仓库目录，使用 `--svn-url <url>` 可以
